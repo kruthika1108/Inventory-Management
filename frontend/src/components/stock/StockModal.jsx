@@ -17,7 +17,7 @@ const schema = yup.object({
   reason: yup.string().required('Reason is required'),
 }).required();
 
-const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: 'IN' | 'OUT'
+const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => {
   const [products, setProducts] = useState([]);
   const { register, handleSubmit, reset, control, formState: { errors, isSubmitting } } = useForm({
     resolver: yupResolver(schema)
@@ -66,7 +66,7 @@ const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: '
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-gray-900/50 dark:bg-black/60 backdrop-blur-sm z-40"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -74,23 +74,23 @@ const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: '
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="bg-white rounded-2xl shadow-xl w-full max-w-md pointer-events-auto">
-              <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <div className="bg-white dark:bg-dark-800 rounded-2xl shadow-xl dark:shadow-2xl dark:shadow-black/30 w-full max-w-md pointer-events-auto border border-transparent dark:border-dark-700">
+              <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-dark-700">
                 <div className="flex items-center gap-3">
                     {isStockIn ? (
-                        <div className="p-2 bg-green-100 text-green-600 rounded-lg">
+                        <div className="p-2 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg">
                             <ArrowUpCircle size={24} />
                         </div>
                     ) : (
-                        <div className="p-2 bg-red-100 text-red-600 rounded-lg">
+                        <div className="p-2 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg">
                             <ArrowDownCircle size={24} />
                         </div>
                     )}
-                    <h3 className="text-xl font-bold text-gray-900">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                     {isStockIn ? 'Stock In' : 'Stock Out'}
                     </h3>
                 </div>
-                <button onClick={onClose} className="text-gray-400 hover:text-gray-500 hover:bg-gray-100 p-2 rounded-lg transition-colors">
+                <button onClick={onClose} className="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-700 p-2 rounded-lg transition-colors">
                   <X size={20} />
                 </button>
               </div>
@@ -98,10 +98,10 @@ const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: '
               <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-6">
                 
                 <div className="w-full">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Select Product</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Select Product</label>
                     <select 
                         {...register('productId')}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-200 focus:border-brand-500 focus:outline-none bg-white"
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-dark-600 rounded-lg focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-800 focus:border-brand-500 dark:focus:border-brand-400 focus:outline-none bg-white dark:bg-dark-800 text-gray-900 dark:text-gray-100 transition-all"
                     >
                         <option value="">-- Choose Product --</option>
                         {products.map(p => (
@@ -111,7 +111,7 @@ const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: '
                         ))}
                     </select>
                     {errors.productId && (
-                        <p className="mt-1 text-sm text-red-600 animate-pulse">{errors.productId.message}</p>
+                        <p className="mt-1 text-sm text-red-600 dark:text-red-400 animate-pulse">{errors.productId.message}</p>
                     )}
                 </div>
 
@@ -130,7 +130,7 @@ const StockModal = ({ isOpen, onClose, type = 'IN', onSuccess }) => { // type: '
                     {...register('reason')} 
                 />
 
-                <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+                <div className="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-dark-700">
                   <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
                   <Button 
                     type="submit" 

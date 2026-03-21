@@ -37,14 +37,19 @@ const createProduct = asyncHandler(async (req, res) => {
         });
     }
 
-    res.status(201).json(product);
+    const populatedProduct = await product.populate("category", "name");
+    await populatedProduct.populate("supplier", "name");
+    res.status(201).json(populatedProduct);
 });
 
 // @desc    Get all products
 // @route   GET /api/products
 // @access  Private
 const getProducts = asyncHandler(async (req, res) => {
-    const products = await Product.find({ user: req.user.id }).sort("-createdAt");
+    const products = await Product.find({ user: req.user.id })
+        .populate("category", "name")
+        .populate("supplier", "name")
+        .sort("-createdAt");
     res.status(200).json(products);
 });
 
@@ -52,7 +57,9 @@ const getProducts = asyncHandler(async (req, res) => {
 // @route   GET /api/products/:id
 // @access  Private
 const getProductById = asyncHandler(async (req, res) => {
-    const product = await Product.findOne({ _id: req.params.id, user: req.user.id });
+    const product = await Product.findOne({ _id: req.params.id, user: req.user.id })
+        .populate("category", "name")
+        .populate("supplier", "name");
     if (!product) {
         res.status(404);
         throw new Error("Product not found in your inventory");

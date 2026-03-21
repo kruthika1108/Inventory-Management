@@ -11,9 +11,6 @@ import { useAuth } from '../context/AuthContext';
 import Input from '../components/common/Input';
 import Button from '../components/common/Button';
 
-/* =======================
-   Validation Schema
-======================= */
 const schema = yup.object({
   name: yup.string().required('Full name is required'),
   email: yup
@@ -44,7 +41,7 @@ const Register = () => {
         data.name,
         data.email,
         data.password,
-        'admin' // ✅ auto-assigned role
+        'admin'
       );
 
       toast.success('Account created successfully!');
@@ -59,7 +56,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-gray-50">
+    <div className="min-h-screen w-full flex bg-gray-50 dark:bg-dark-950">
       {/* Left Side */}
       <div className="hidden lg:flex lg:w-1/2 bg-brand-900 relative overflow-hidden items-center justify-center">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-600 to-brand-900 opacity-90" />
@@ -91,12 +88,12 @@ const Register = () => {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md py-8"
         >
-          <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+          <div className="bg-white dark:bg-dark-800 p-8 rounded-2xl shadow-xl dark:shadow-2xl dark:shadow-black/20 border border-gray-100 dark:border-dark-700">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                 Create new account
               </h2>
-              <p className="text-gray-500 mt-2">
+              <p className="text-gray-500 dark:text-gray-400 mt-2">
                 Fill in the details to register
               </p>
             </div>
@@ -138,11 +135,11 @@ const Register = () => {
                 Register
               </Button>
 
-              <p className="text-center text-sm text-gray-600 mt-4">
+              <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-4">
                 Already have an account?{' '}
                 <Link
                   to="/login"
-                  className="font-semibold text-brand-600 hover:underline"
+                  className="font-semibold text-brand-600 dark:text-brand-400 hover:underline"
                 >
                   Sign in
                 </Link>

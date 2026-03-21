@@ -17,10 +17,10 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gray-50">
-          <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 max-w-md">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Something went wrong</h2>
-            <p className="text-gray-600 mb-6">
+        <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gray-50 dark:bg-dark-950">
+          <div className="bg-white dark:bg-dark-800 p-8 rounded-2xl shadow-xl border border-gray-100 dark:border-dark-700 max-w-md">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Something went wrong</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               An unexpected error occurred. Please try refreshing the page or contact support if the problem persists.
             </p>
             <button 

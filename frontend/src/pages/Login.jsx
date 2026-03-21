@@ -39,7 +39,7 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex bg-gray-50">
+    <div className="min-h-screen w-full flex bg-gray-50 dark:bg-dark-950">
       {/* Left Side - Brand/Image */}
       <div className="hidden lg:flex lg:w-1/2 bg-brand-900 relative overflow-hidden items-center justify-center">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-600 to-brand-900 opacity-90"></div>
@@ -70,10 +70,10 @@ const Login = () => {
             transition={{ duration: 0.5 }}
             className="w-full max-w-md"
         >
-          <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+          <div className="bg-white dark:bg-dark-800 p-8 rounded-2xl shadow-xl dark:shadow-2xl dark:shadow-black/20 border border-gray-100 dark:border-dark-700">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">Sign in to your account</h2>
-              <p className="text-gray-500 mt-2">Enter your details to access the dashboard</p>
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Sign in to your account</h2>
+              <p className="text-gray-500 dark:text-gray-400 mt-2">Enter your details to access the dashboard</p>
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
@@ -98,14 +98,14 @@ const Login = () => {
                   <input
                     id="remember-me"
                     type="checkbox"
-                    className="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-brand-600 focus:ring-brand-500 border-gray-300 dark:border-dark-600 rounded dark:bg-dark-700"
                   />
-                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
+                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
                     Remember me
                   </label>
                 </div>
                 <div className="text-sm">
-                  <a href="#" className="font-medium text-brand-600 hover:text-brand-500">
+                  <a href="#" className="font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500">
                     Forgot password?
                   </a>
                 </div>
@@ -120,9 +120,9 @@ const Login = () => {
                 Sign in
               </Button>
 
-              <p className="text-center text-sm text-gray-600">
+              <p className="text-center text-sm text-gray-600 dark:text-gray-400">
                 Don't have an account?{' '}
-                <Link to="/register" className="font-semibold text-brand-600 hover:underline">
+                <Link to="/register" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">
                   Create one
                 </Link>
               </p>

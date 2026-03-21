@@ -9,24 +9,24 @@ const StockOut = () => {
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
-                        <span className="p-2 bg-red-100 text-red-600 rounded-lg">
+                    <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
+                        <span className="p-2 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg">
                             <TrendingDown size={24} />
                         </span>
                         Stock Out
                     </h1>
-                    <p className="text-sm text-gray-500 mt-1">Record outgoing inventory and sales.</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Record outgoing inventory and sales.</p>
                 </div>
             </div>
             
-            <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 max-w-2xl">
-                 <h2 className="text-lg font-semibold text-gray-900 mb-4">New Removal</h2>
-                 <p className="text-gray-500 mb-6">Click below to record a stock removal.</p>
+            <div className="bg-white dark:bg-dark-800 p-8 rounded-2xl shadow-sm border border-gray-200 dark:border-dark-700 max-w-2xl transition-colors">
+                 <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">New Removal</h2>
+                 <p className="text-gray-500 dark:text-gray-400 mb-6">Click below to record a stock removal.</p>
                  <StockWrapper type="OUT" />
             </div>
 
              <div className="pt-8">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Stock Out History</h2>
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Stock Out History</h2>
                 <StockPages type="OUT" />
             </div>
         </div>

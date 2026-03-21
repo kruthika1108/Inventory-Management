@@ -8,8 +8,10 @@ import { toast } from 'react-hot-toast';
 
 import Button from '../components/common/Button';
 import reportService from '../services/reportService';
+import { useTheme } from '../context/ThemeContext';
 
 const Reports = () => {
+  const { isDark } = useTheme();
   const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -53,7 +55,7 @@ const Reports = () => {
     }
   };
 
-  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+  const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
 
   if (loading) {
     return (
@@ -63,17 +65,13 @@ const Reports = () => {
     );
   }
 
-  // Convert backend category stats to Recharts format
   const pieData = summary?.categoryStats?.map(item => ({
       name: item._id || 'Uncategorized',
       value: item.count
   })) || [];
 
-  // Logic for Stock Movement Chart
-  // In a real scenario, the backend might return time-series data.
-  // For now, we'll try to map what we have or show a placeholder if empty.
   const moveData = summary?.stockMovement?.map(item => ({
-      name: item._id, // IN or OUT
+      name: item._id,
       quantity: item.totalQuantity
   })) || [];
 
@@ -81,8 +79,8 @@ const Reports = () => {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Reports & Analytics</h1>
-          <p className="text-sm text-gray-500">Real-time overview of your private inventory performance</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Reports & Analytics</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Real-time overview of your private inventory performance</p>
         </div>
         <div className="flex gap-3">
              <Button variant="secondary" onClick={() => handleDownload('pdf')} className="flex items-center gap-2">
@@ -98,46 +96,52 @@ const Reports = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:shadow-md">
-            <h3 className="text-gray-500 text-sm font-medium">Total Inventory Value</h3>
-            <p className="text-3xl font-bold text-gray-900 mt-2">
+        <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-gray-100 dark:border-dark-700 shadow-sm transition-all hover:shadow-md">
+            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Inventory Value</h3>
+            <p className="text-3xl font-bold text-gray-900 dark:text-white mt-2">
                 ${Number(summary?.totalStoreValue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
-            <p className="text-green-600 text-sm mt-1 flex items-center gap-1">
-                <span className="bg-green-100 px-1 rounded text-xs font-bold">LIVE</span> Updated just now
+            <p className="text-green-600 dark:text-green-400 text-sm mt-1 flex items-center gap-1">
+                <span className="bg-green-100 dark:bg-green-900/30 px-1 rounded text-xs font-bold">LIVE</span> Updated just now
             </p>
         </div>
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm transition-all hover:shadow-md">
-            <h3 className="text-gray-500 text-sm font-medium">Total Products</h3>
-            <p className="text-3xl font-bold text-gray-900 mt-2">{summary?.totalProducts || 0}</p>
-             <p className="text-gray-400 text-sm mt-1">Items in your catalog</p>
+        <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-gray-100 dark:border-dark-700 shadow-sm transition-all hover:shadow-md">
+            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Products</h3>
+            <p className="text-3xl font-bold text-gray-900 dark:text-white mt-2">{summary?.totalProducts || 0}</p>
+             <p className="text-gray-400 dark:text-gray-500 text-sm mt-1">Items in your catalog</p>
         </div>
-        <div className="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm transition-all hover:shadow-md">
-            <h3 className="text-gray-500 text-sm font-medium">Low Stock Items</h3>
-            <p className="text-3xl font-bold text-amber-600 mt-2">{summary?.lowStockCount || 0}</p>
-            <p className="text-amber-500 text-sm mt-1">Approaching minimum level</p>
+        <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-amber-100 dark:border-amber-800/30 shadow-sm transition-all hover:shadow-md">
+            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium">Low Stock Items</h3>
+            <p className="text-3xl font-bold text-amber-600 dark:text-amber-400 mt-2">{summary?.lowStockCount || 0}</p>
+            <p className="text-amber-500 dark:text-amber-400 text-sm mt-1">Approaching minimum level</p>
         </div>
-        <div className="bg-white p-6 rounded-2xl border border-red-100 shadow-sm transition-all hover:shadow-md">
-            <h3 className="text-gray-500 text-sm font-medium">OutOf Stock Items</h3>
-            <p className="text-3xl font-bold text-red-600 mt-2">{summary?.outOfStock || 0}</p>
-            <p className="text-red-500 text-sm mt-1">Requires immediate attention</p>
+        <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-red-100 dark:border-red-800/30 shadow-sm transition-all hover:shadow-md">
+            <h3 className="text-gray-500 dark:text-gray-400 text-sm font-medium">Out Of Stock Items</h3>
+            <p className="text-3xl font-bold text-red-600 dark:text-red-400 mt-2">{summary?.outOfStock || 0}</p>
+            <p className="text-red-500 dark:text-red-400 text-sm mt-1">Requires immediate attention</p>
         </div>
       </div>
 
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Stock Volume Chart */}
-          <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-              <h3 className="text-lg font-bold text-gray-900 mb-6">Stock Volume Distribution</h3>
+          <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-gray-100 dark:border-dark-700 shadow-sm transition-colors">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Stock Volume Distribution</h3>
               <div className="h-80 w-full">
                 {moveData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={moveData}>
-                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
-                            <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
+                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#f1f5f9'} />
+                            <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: isDark ? '#94a3b8' : '#94a3b8', fontSize: 12}} />
+                            <YAxis axisLine={false} tickLine={false} tick={{fill: isDark ? '#94a3b8' : '#94a3b8', fontSize: 12}} />
                             <Tooltip
-                                contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
+                                contentStyle={{ 
+                                  borderRadius: '12px', 
+                                  border: 'none', 
+                                  boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
+                                  backgroundColor: isDark ? '#1e293b' : '#fff',
+                                  color: isDark ? '#e2e8f0' : '#1e293b'
+                                }}
                             />
                             <Bar dataKey="quantity" radius={[8, 8, 0, 0]}>
                                 {moveData.map((entry, index) => (
@@ -147,7 +151,7 @@ const Reports = () => {
                         </BarChart>
                     </ResponsiveContainer>
                 ) : (
-                    <div className="h-full flex flex-col items-center justify-center text-gray-400">
+                    <div className="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
                         <Calendar size={48} className="mb-2 opacity-20" />
                         <p>No stock activity recorded yet</p>
                     </div>
@@ -156,8 +160,8 @@ const Reports = () => {
           </div>
 
           {/* Category Distribution */}
-          <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-              <h3 className="text-lg font-bold text-gray-900 mb-6">Inventory by Category</h3>
+          <div className="bg-white dark:bg-dark-800 p-6 rounded-2xl border border-gray-100 dark:border-dark-700 shadow-sm transition-colors">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-6">Inventory by Category</h3>
               <div className="h-80 w-full">
                 {pieData.length > 0 ? (
                     <ResponsiveContainer width="100%" height="100%">
@@ -176,13 +180,23 @@ const Reports = () => {
                                 ))}
                             </Pie>
                             <Tooltip
-                                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)' }}
+                                 contentStyle={{ 
+                                   borderRadius: '12px', 
+                                   border: 'none', 
+                                   boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)',
+                                   backgroundColor: isDark ? '#1e293b' : '#fff',
+                                   color: isDark ? '#e2e8f0' : '#1e293b'
+                                 }}
                             />
-                            <Legend verticalAlign="bottom" height={36}/>
+                            <Legend 
+                              verticalAlign="bottom" 
+                              height={36}
+                              formatter={(value) => <span className="text-gray-700 dark:text-gray-300">{value}</span>}
+                            />
                         </PieChart>
                     </ResponsiveContainer>
                 ) : (
-                    <div className="h-full flex flex-col items-center justify-center text-gray-400">
+                    <div className="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
                         <FileText size={48} className="mb-2 opacity-20" />
                         <p>No category data available</p>
                     </div>

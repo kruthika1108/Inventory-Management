@@ -7,13 +7,13 @@ const StockHistory = require("../models/StockHistoryModel");
 // @route   GET /api/reports/summary
 // @access  Private
 const getSummary = asyncHandler(async (req, res) => {
-    // Consistency is key: Use the same ID format across all controllers
     const userId = req.user.id;
     
-    // 1. Fetch all products for this user
-    const products = await Product.find({ user: userId });
+    // Fetch all products (no user filter since products don't have user field)
+    const products = await Product.find()
+      .populate("category", "name");
     
-    // 2. Calculate Stats manually to ensure maximum reliability
+    // Calculate Stats
     let totalStoreValue = 0;
     const categoryMap = {};
     let outOfStockCount = 0;
@@ -24,7 +24,7 @@ const getSummary = asyncHandler(async (req, res) => {
         if (p.quantity === 0) outOfStockCount++;
         if (p.quantity <= (p.minStock || 0) || p.quantity <= 10) lowStockCount++;
         
-        const cat = p.category && p.category.trim() !== "" ? p.category : 'Uncategorized';
+        const cat = p.category?.name || 'Uncategorized';
         categoryMap[cat] = (categoryMap[cat] || 0) + 1;
     });
 
@@ -33,7 +33,7 @@ const getSummary = asyncHandler(async (req, res) => {
         count: categoryMap[name]
     }));
 
-    // 3. Fetch Stock Movement for current user
+    // Fetch Stock Movement for current user
     const history = await StockHistory.find({ user: userId });
     const movementMap = { 'IN': 0, 'OUT': 0 };
 
@@ -48,7 +48,7 @@ const getSummary = asyncHandler(async (req, res) => {
             _id: type,
             totalQuantity: movementMap[type]
         }))
-        .filter(item => item.totalQuantity >= 0); // Keep 0s so the chart renders empty bars instead of "No data"
+        .filter(item => item.totalQuantity >= 0);
 
     res.status(200).json({
         totalProducts: products.length,
@@ -57,8 +57,6 @@ const getSummary = asyncHandler(async (req, res) => {
         lowStockCount,
         categoryStats,
         stockMovement,
-        // Diagnostic field to verify ownership
-        userId: userId
     });
 });
 
